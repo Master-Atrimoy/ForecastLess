@@ -1,0 +1,138 @@
+intensity_bands:
+  none: {min_mm_per_hr: 0.0, max_mm_per_hr: 0.0, label: No rain}
+  light: {min_mm_per_hr: 0.1, max_mm_per_hr: 2.4, label: Light}
+  moderate: {min_mm_per_hr: 2.5, max_mm_per_hr: 7.5, label: Moderate}
+  heavy: {min_mm_per_hr: 7.6, max_mm_per_hr: 25.0, label: Heavy}
+  violent: {min_mm_per_hr: 25.1, max_mm_per_hr: 500.0, label: Violent}
+
+scenario_profiles:
+  commute:
+    allowed_audiences: [office_worker, student, delivery_worker]
+    title: Commute planning
+    default_audience: office_worker
+  cycling:
+    allowed_audiences: [commuter_cyclist, recreational_cyclist]
+    title: Cycling and outdoor riding
+    default_audience: commuter_cyclist
+  farming:
+    allowed_audiences: [farmer, agronomist]
+    title: Farm operations
+    default_audience: farmer
+  school:
+    allowed_audiences: [parent, school_admin]
+    title: School and child travel planning
+    default_audience: parent
+  event:
+    allowed_audiences: [event_organizer, event_attendee]
+    title: Event planning
+    default_audience: event_organizer
+  flood_watch:
+    allowed_audiences: [resident, ward_officer]
+    title: Flood and locality watch
+    default_audience: resident
+
+audience_rules:
+  office_worker:
+    concerns: [traffic delay, last-mile travel, waterlogging, visibility]
+    thresholds: {low: 0.1, medium: 2.5, high: 8.0, severe: 25.0}
+    action_text:
+      low: Plan as usual with a light rain layer.
+      medium: Leave a bit earlier and expect slower roads.
+      high: Delay departure or switch to a more protected mode of travel.
+      severe: Prefer remote work or avoid travel in the peak window.
+  student:
+    concerns: [travel comfort, road splash, timing, visibility]
+    thresholds: {low: 0.1, medium: 2.5, high: 8.0, severe: 25.0}
+    action_text:
+      low: Carry a compact rain layer.
+      medium: Leave early and protect books or electronics.
+      high: Avoid unnecessary waiting outdoors.
+      severe: Delay departure if possible and avoid low-lying routes.
+  delivery_worker:
+    concerns: [route delay, exposure, road safety, schedule disruption]
+    thresholds: {low: 0.1, medium: 2.5, high: 8.0, severe: 25.0}
+    action_text:
+      low: Light protection should be enough.
+      medium: Add buffer time and secure deliveries.
+      high: Expect major delay and lower visibility.
+      severe: Reduce non-essential trips and reroute around waterlogging.
+  commuter_cyclist:
+    concerns: [traction, braking distance, visibility, roadside splash]
+    thresholds: {low: 0.1, medium: 2.5, high: 7.6, severe: 20.0}
+    action_text:
+      low: Carry a light waterproof layer.
+      medium: Ride with lights and caution.
+      high: Delay riding unless essential.
+      severe: Avoid riding during the peak rain window.
+  recreational_cyclist:
+    concerns: [comfort, traction, low visibility, outing quality]
+    thresholds: {low: 0.1, medium: 2.5, high: 7.6, severe: 20.0}
+    action_text:
+      low: Keep a rain layer ready.
+      medium: Shorten the ride and stay visible.
+      high: Reschedule the ride if you can.
+      severe: Skip the ride in this window.
+  farmer:
+    concerns: [irrigation timing, spraying, runoff, field access]
+    thresholds: {low: 0.1, medium: 3.0, high: 10.0, severe: 30.0}
+    action_text:
+      low: No major field disruption expected.
+      medium: Recheck irrigation timing.
+      high: Delay spraying and review field access.
+      severe: Pause sensitive field work and inspect drainage.
+  agronomist:
+    concerns: [runoff risk, scheduling, field access, operational timing]
+    thresholds: {low: 0.1, medium: 3.0, high: 10.0, severe: 30.0}
+    action_text:
+      low: Minor operational impact only.
+      medium: Review timing for interventions.
+      high: Delay spray windows and monitor runoff-prone plots.
+      severe: Defer field operations and prioritize drainage checks.
+  parent:
+    concerns: [child commute safety, wet roads, visibility, rain protection]
+    thresholds: {low: 0.1, medium: 2.5, high: 8.0, severe: 25.0}
+    action_text:
+      low: Pack a raincoat or umbrella.
+      medium: Allow extra travel time and use waterproof gear.
+      high: Avoid exposing children to long outdoor waits.
+      severe: Prefer escorted or delayed travel if possible.
+  school_admin:
+    concerns: [student movement, gate congestion, pickup delays, safety]
+    thresholds: {low: 0.1, medium: 2.5, high: 8.0, severe: 25.0}
+    action_text:
+      low: Routine rain readiness is enough.
+      medium: Prepare sheltered movement where possible.
+      high: Expect pickup and dispersal delays.
+      severe: Coordinate sheltered access and parent communication.
+  event_organizer:
+    concerns: [setup disruption, crowd comfort, delays, shelter needs]
+    thresholds: {low: 0.1, medium: 2.5, high: 8.0, severe: 25.0}
+    action_text:
+      low: Keep rain backup ready.
+      medium: Protect equipment and review shelter options.
+      high: Move key activities indoors or delay setup.
+      severe: Treat as a serious disruption risk for outdoor plans.
+  event_attendee:
+    concerns: [comfort, travel, queueing, exposure]
+    thresholds: {low: 0.1, medium: 2.5, high: 8.0, severe: 25.0}
+    action_text:
+      low: Carry rain protection.
+      medium: Expect wet entry and exit conditions.
+      high: Leave later or bring stronger rain gear.
+      severe: Avoid arriving during the peak rain window.
+  resident:
+    concerns: [waterlogging, access roads, low-lying areas, home preparedness]
+    thresholds: {low: 0.1, medium: 5.0, high: 15.0, severe: 30.0}
+    action_text:
+      low: No special action beyond normal rain care.
+      medium: Watch local drainage and road conditions.
+      high: Avoid low-lying stretches and prepare for waterlogging.
+      severe: Limit movement and protect vulnerable entry points.
+  ward_officer:
+    concerns: [drainage, locality exposure, monitoring, public messaging]
+    thresholds: {low: 0.1, medium: 5.0, high: 15.0, severe: 30.0}
+    action_text:
+      low: Continue routine monitoring.
+      medium: Increase attention in sensitive pockets.
+      high: Prepare local warnings and drainage checks.
+      severe: Escalate monitoring and readiness actions.

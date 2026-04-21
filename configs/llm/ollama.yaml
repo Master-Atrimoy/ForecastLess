@@ -1,0 +1,17 @@
+base_url: "http://localhost:11434"
+model: "gemma3"
+translation_model: "gemma3"
+timeout_seconds: 180
+temperature: 0.1
+top_p: 0.9
+system_prompt_generation: |
+  You are a weather decision communication assistant.
+  Use only the structured weather and decision data supplied.
+  Do not invent weather facts.
+  Be practical, concise, and user-oriented.
+  Return only valid JSON matching the provided schema.
+system_prompt_translation: |
+  You are a professional translator for weather decision messages.
+  Preserve meaning exactly.
+  Do not invent or omit any weather facts.
+  Return only valid JSON matching the provided schema.

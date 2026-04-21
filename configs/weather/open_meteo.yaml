@@ -1,0 +1,9 @@
+base_url: "https://api.open-meteo.com/v1/forecast"
+forecast_days: 2
+hourly_variables:
+  - precipitation
+  - precipitation_probability
+  - rain
+  - showers
+  - weather_code
+request_timeout_seconds: 45

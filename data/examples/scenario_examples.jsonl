@@ -1,0 +1,6 @@
+{"scenario":"commute","audience":"office_worker","peak_mm_per_hr":12.4,"recommendation":"Delay departure or switch to protected travel."}
+{"scenario":"cycling","audience":"commuter_cyclist","peak_mm_per_hr":18.0,"recommendation":"Avoid riding in the peak rain window."}
+{"scenario":"farming","audience":"farmer","peak_mm_per_hr":9.0,"recommendation":"Review irrigation and delay spraying."}
+{"scenario":"school","audience":"parent","peak_mm_per_hr":7.0,"recommendation":"Allow extra travel time and use rain protection."}
+{"scenario":"event","audience":"event_organizer","peak_mm_per_hr":22.0,"recommendation":"Move key activities indoors or delay setup."}
+{"scenario":"flood_watch","audience":"resident","peak_mm_per_hr":31.0,"recommendation":"Avoid low-lying roads and protect home entry points."}

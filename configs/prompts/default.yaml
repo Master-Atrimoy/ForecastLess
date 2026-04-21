@@ -1,0 +1,8 @@
+generation:
+  max_words: 90
+  require_reasoning_points: 3
+  require_action_items: 3
+translation:
+  style: natural, modern, practical
+  hindi_note: Use plain modern Hindi, not overly bureaucratic wording.
+  bengali_note: Use natural everyday Bengali with clear practical wording.

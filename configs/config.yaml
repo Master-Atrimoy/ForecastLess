@@ -1,0 +1,14 @@
+defaults:
+  - llm: ollama
+  - weather: open_meteo
+  - policy: default
+  - prompts: default
+  - render: default
+  - _self_
+
+app:
+  app_name: weather_decision_assistant_v3
+  max_retry_attempts: 2
+  supported_languages: [en, hi, bn]
+  default_primary_language: en
+  fallback_language: en

@@ -1,0 +1,6 @@
+show_debug: false
+map:
+  default_zoom: 2
+  click_zoom: 7
+  default_lat: 20.5937
+  default_lon: 78.9629
